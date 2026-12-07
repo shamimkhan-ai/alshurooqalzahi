@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #1457a6;
+  --brand-navy: #10243a;
+  --brand-grey: #f4f6f9;
+  --brand-black: #171717;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-white text-brand-black font-sans;
+  }
+  ::selection {
+    background: var(--brand-blue);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-10;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-8 bg-brand-blue;
+  }
+  .h1 {
+    @apply font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .h2 {
+    @apply font-display text-3xl font-bold leading-tight tracking-tight text-brand-navy sm:text-4xl;
+  }
+  .h3 {
+    @apply font-display text-xl font-semibold leading-snug text-brand-navy;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-slate-600;
+  }
+  .prose-corp p {
+    @apply mb-4 leading-relaxed text-slate-600;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-blue text-white hover:bg-brand-blue-dark hover:shadow-card-hover;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-brand-navy ring-1 ring-slate-200 hover:ring-brand-blue hover:text-brand-blue;
+  }
+  .btn-outline-light {
+    @apply btn border border-white/60 text-white hover:bg-white hover:text-brand-navy;
+  }
+  .card {
+    @apply rounded-lg bg-white shadow-card ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover;
+  }
+  .input {
+    @apply w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-sm text-brand-black placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none disabled:bg-slate-50;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-brand-navy;
+  }
+}
+
+/* Image placeholder pattern shown until real photography is added */
+.img-placeholder {
+  background-color: #10243a;
+  background-image:
+    linear-gradient(135deg, rgba(20, 87, 166, 0.35) 0%, rgba(16, 36, 58, 0) 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 12px, transparent 12px 24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

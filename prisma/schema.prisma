@@ -1,0 +1,155 @@
+// Prisma schema – PostgreSQL
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+  SPAM
+}
+
+enum DocumentType {
+  COMPANY_PROFILE
+  LETTERHEAD
+  BROCHURE
+  CERTIFICATE
+  OTHER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(EDITOR)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  group     String   @default("general")
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  description String
+  capabilities String[]
+  activities   String[]
+  imageUrl    String?
+  icon        String?
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  location    String?
+  client      String?
+  description String?
+  imageUrl    String
+  illustrative Boolean @default(true) // true = industry imagery, not a verified company project
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  heading   String
+  subtitle  String?
+  imageUrl  String
+  ctaLabel  String?
+  ctaHref   String?
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Document {
+  id        String       @id @default(cuid())
+  title     String
+  type      DocumentType @default(OTHER)
+  fileUrl   String
+  mimeType  String
+  sizeBytes Int
+  public    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  fileUrl   String
+  alt       String
+  width     Int?
+  height    Int?
+  sizeBytes Int
+  tags      String[]
+  createdAt DateTime @default(now())
+}
+
+model Enquiry {
+  id        String        @id @default(cuid())
+  name      String
+  company   String?
+  email     String
+  phone     String?
+  subject   String
+  service   String?
+  message   String
+  status    EnquiryStatus @default(NEW)
+  notes     String?
+  ipHash    String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model GeneratedDocument {
+  id         String   @id @default(cuid())
+  template   String   // letter | quotation | proposal | purchase-order | correspondence
+  reference  String
+  recipient  String?
+  subject    String?
+  fileUrl    String?
+  createdBy  String?
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+}
