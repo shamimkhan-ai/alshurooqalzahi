@@ -3,13 +3,13 @@
  * and a generic CRUD factory for simple content models.
  */
 import { NextResponse } from "next/server";
-import type { ZodSchema } from "zod";
+import type { ZodType, ZodTypeDef } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireRole, type Role } from "@/lib/auth";
 
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
 
-export async function parseBody<T>(req: Request, schema: ZodSchema<T>): Promise<{ data: T; error: null } | { data: null; error: NextResponse }> {
+export async function parseBody<T>(req: Request, schema: ZodType<T, ZodTypeDef, unknown>): Promise<{ data: T; error: null } | { data: null; error: NextResponse }> {
   try {
     const raw = await req.json();
     const parsed = schema.safeParse(raw);
@@ -44,8 +44,8 @@ type Delegate = {
 export function crud<TCreate, TUpdate>(opts: {
   entity: string;
   delegate: () => Delegate;
-  createSchema: ZodSchema<TCreate>;
-  updateSchema: ZodSchema<TUpdate>;
+  createSchema: ZodType<TCreate, ZodTypeDef, unknown>;
+  updateSchema: ZodType<TUpdate, ZodTypeDef, unknown>;
   orderBy?: unknown;
   readRole?: Role;
   writeRole?: Role;
